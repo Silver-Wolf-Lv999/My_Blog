@@ -1,0 +1,55 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, inital-scale=1.0">
+
+    <title>SilverWolf主页</title>
+
+    <link rel="stylesheet" href="{% static 'index/css/index.css' %}">
+</head>
+<body>
+    <div class="head-background">
+        <header class="head-title">
+            SilverWolf的博客
+        </header>
+        <a href="https://github.com/Silver-Wolf-Lv999?tab=repositories"
+           class="github-link"
+           target="_blank"
+           rel="noopener noreferrer">
+            <img src="{% static 'index/image/github-100.png' %}"
+                 alt="GitHub图标"
+                 class="github-icon">
+            <span>GitHub</span>
+        </a>
+    </div>
+    <h1 class="article-title">
+        文章:
+    </h1>
+{% if 'article_list' %}
+
+    <div id="article">
+        {% for article in article_list %}
+            <div class="card">
+                <header class="card-title">
+                    <h1>
+                        {{ article.title }}
+                    </h1>
+                </header>
+                <article class="card-text">
+                    {{ article.content }}
+                </article>
+                <p class="card-date">发布日期:{{ article.pub_date }}</p>
+            </div>
+        {% endfor %}
+    </div>
+
+    {% else %}
+        <div class="error">
+        <h2>目前还没有文章</h2>
+            <p>欢迎稍后再来查看。</p>
+        </div>
+{% endif %}
+</body>
+</html>
