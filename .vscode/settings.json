@@ -1,0 +1,23 @@
+{
+    "sqltools.connections": [
+        {
+            "mysqlOptions": {
+                "authProtocol": "default",
+                "enableSsl": "Disabled"
+            },
+            "ssh": "Disabled",
+            "previewLimit": 50,
+            "server": "100.76.169.24",
+            "port": 3306,
+            "sshOptions": {
+                "port": 22
+            },
+            "driver": "MySQL",
+            "group": "My_Blog",
+            "database": "my_blog",
+            "username": "netuser1",
+            "password": "omnissiah",
+            "name": "My_Blog"
+        }
+    ]
+}
