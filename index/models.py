@@ -16,6 +16,7 @@ class Article(models.Model):
 class Project(models.Model):
     title = models.CharField(max_length=100)
     introduction = models.CharField(max_length=200)
+    project_link = models.URLField(blank=True, null=True)
     star = models.IntegerField(default=0)
     arctive = models.BooleanField(default=False)
 

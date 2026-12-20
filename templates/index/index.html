@@ -1,3 +1,4 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="zh-CN">
     <head>
@@ -5,17 +6,53 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <meta name="description" content="SilverWolf博客">
         <title>主页</title>
+        <link rel="stylesheet" href="{% static 'index/css/index.css' %}">
     </head>
     <body>
-        <div class="background">
-            <div class="left">
-                <div class="overall-title title"></div>
-                <div class="introduciton"></div>
+        {% if article_list and project_list %}
+            <div class="background">
+                <div class="left">
+                    <div class="overall-title title">
+                        <p>Hello, I'm SilverWolf</p>
+                    </div>
+                    <div class="introduction">
+                        <p>一个记录技术探索与个人成长的独立空间。</p>
+                        <p>这里分享编程、Linux、计算机技术以及日常学习中的思考与实践。从代码到系统，从想法到实现，记录每一次尝试、发现与进步。</p>
+                        <p>保持好奇，持续探索，享受创造。</p>
+                        <p><strong>Stay curious. Keep exploring. Build something.</strong></p>
+                    </div>
+                </div>
+                <div class="right">
+                    <div class="project">
+                        {% for project in project_list %}
+                            <div class="card">
+                                <a href="#">{{ project.title }}</a>
+                                {% if project.active == True %}
+                                    <p class="status">active</p>
+                                {% else %}
+                                    <p class="status">enable</p>
+                                {% endif %}
+                                <p class="project-introduction">{{ project.introduction }}</p>
+                            </div>
+                        {% endfor %}
+                    </div>
+                    <div class="article">
+                        {% for article in article_list %}
+                            <div class="card">
+                                <a href="#">
+                                    <p class="title">第{{ forloop.counter }}篇：{{ article.title }}</p>
+                                </a>
+                                <p class="pub_date">{{ article.pub_date }}</p>
+                                <p class="content">{{ article.content }}</p>
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
             </div>
-            <div class="right">
-                <div class="project"></div>
-                <div class="article"></div>
+        {% else %}
+            <div class="error">
+                <p>没有博客和项目</p>
             </div>
-        </div>
+        {% endif %}
     </body>
 </html>
