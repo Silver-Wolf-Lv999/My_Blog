@@ -24,9 +24,12 @@
                 </div>
                 <div class="right">
                     <div class="project">
+                        <p class="right-title">项目:</p>
                         {% for project in project_list %}
                             <div class="card">
-                                <a href="#">{{ project.title }}</a>
+                                <a href="{{ project.project_link }}">
+                                    <p class="title">{{ project.title }}</p>
+                                </a>
                                 {% if project.active == True %}
                                     <p class="status">active</p>
                                 {% else %}
@@ -37,6 +40,7 @@
                         {% endfor %}
                     </div>
                     <div class="article">
+                        <p class="right-title">文章：</p>
                         {% for article in article_list %}
                             <div class="card">
                                 <a href="#">

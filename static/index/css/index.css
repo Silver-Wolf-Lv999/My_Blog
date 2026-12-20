@@ -93,6 +93,7 @@ body {
   height: auto;
   float: right;
 
+  margin-top: 20px;
 }
 
 .card {
@@ -101,11 +102,43 @@ body {
   width: 47%;
   height: 250px;
 
+
   border-radius: 10px 10px 10px 10px;
+  border: 1px solid transparent;
 
   background-color: var(--color-card);
 
   float: left;
+
+  transition: all 0.25s ease;
+}
+
+/* .card {
+  background-color: var(--color-card);
+  border: 1px solid transparent;
+  border-radius: 10px;
+  padding: 16px;
+
+  transition: all 0.25s ease;
+} */
+
+.card:hover {
+  transform: translateY(-5px);
+  border-color: #40516B;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+.card a {
+  text-decoration: none;
+}
+
+.card a:hover {
+  color: var(--color-accent);
+}
+
+.right-title {
+  font-size: 36px;
+  color: var(--color-text-primary);
 }
 
 .status {
@@ -113,7 +146,7 @@ body {
 }
 
 .project-introduction {
-  color: var(--color-text-primary);
+  color: var(--color-text-muted);
 }
 
 .pub_date {
